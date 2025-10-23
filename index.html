@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quest: Survive the Changing World of Work!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .game-path {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .level-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .level-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .jungle-bg {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .town-bg {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+        
+        .city-bg {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+        
+        .certificate-bg {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border: 8px solid #92400e;
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+
+        .correct-answer {
+            background-color: #10b981 !important;
+            color: white !important;
+        }
+
+        .wrong-answer {
+            background-color: #ef4444 !important;
+            color: white !important;
+        }
+
+        .skill-complete {
+            background-color: #10b981;
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-full bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 p-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- Game Board Screen -->
+        <div id="gameBoard" class="bg-white rounded-3xl shadow-2xl p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-5xl font-bold text-gray-800 mb-4">🎯 Career Quest</h1>
+                <p class="text-xl text-gray-600">Survive the Changing World of Work!</p>
+                <div class="mt-4 bg-yellow-100 rounded-full px-6 py-2 inline-block">
+                    <span class="text-lg font-semibold text-yellow-800" id="progressText">🏆 Progress: 0/3 Levels Complete</span>
+                </div>
+            </div>
+
+            <!-- Game Path -->
+            <div class="game-path p-8 mb-8">
+                <div class="flex flex-col lg:flex-row justify-between items-center space-y-6 lg:space-y-0 lg:space-x-8">
+                    
+                    <!-- Level 1: Job Hopping Jungle -->
+                    <div id="level1Card" class="level-card jungle-bg rounded-2xl p-6 text-white w-full lg:w-80 relative overflow-hidden">
+                        <div class="floating absolute top-2 right-2 text-4xl">🌿</div>
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🐒</div>
+                            <h3 class="text-2xl font-bold mb-2">Level 1</h3>
+                            <h4 class="text-xl font-semibold mb-3">Job Hopping Jungle</h4>
+                            <p class="text-sm mb-4">Navigate through career changes and opportunities!</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3 mb-4">
+                                <p class="text-xs">📖 Reading • 🧠 Quiz • 🔤 Word Puzzle • 📝 Writing • 📚 Grammar</p>
+                            </div>
+                            <button onclick="startLevel(1)" class="bg-white text-green-600 px-6 py-2 rounded-full font-bold hover:bg-gray-100 transition-colors">
+                                Start Adventure!
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="text-4xl text-yellow-600 rotate-90 lg:rotate-0">➡️</div>
+
+                    <!-- Level 2: Telecommuting Town -->
+                    <div id="level2Card" class="level-card town-bg rounded-2xl p-6 text-white w-full lg:w-80 relative overflow-hidden opacity-60">
+                        <div class="floating absolute top-2 right-2 text-4xl">💻</div>
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🏠</div>
+                            <h3 class="text-2xl font-bold mb-2">Level 2</h3>
+                            <h4 class="text-xl font-semibold mb-3">Telecommuting Town</h4>
+                            <p class="text-sm mb-4">Master the art of working from home!</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3 mb-4">
+                                <p class="text-xs">📖 Reading • 🧠 Quiz • 🔤 Word Puzzle • 📝 Writing • 📚 Grammar</p>
+                            </div>
+                            <button id="level2Button" class="bg-gray-400 text-gray-600 px-6 py-2 rounded-full font-bold cursor-not-allowed">
+                                🔒 Locked
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="text-4xl text-yellow-600 rotate-90 lg:rotate-0">➡️</div>
+
+                    <!-- Level 3: Work Work Work City -->
+                    <div id="level3Card" class="level-card city-bg rounded-2xl p-6 text-white w-full lg:w-80 relative overflow-hidden opacity-60">
+                        <div class="floating absolute top-2 right-2 text-4xl">🌃</div>
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🏢</div>
+                            <h3 class="text-2xl font-bold mb-2">Level 3</h3>
+                            <h4 class="text-xl font-semibold mb-3">Work Work Work City</h4>
+                            <p class="text-sm mb-4">Balance work and life in the big city!</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3 mb-4">
+                                <p class="text-xs">📖 Reading • 🧠 Quiz • 🔤 Word Puzzle • 📝 Writing • 📚 Grammar</p>
+                            </div>
+                            <button id="level3Button" class="bg-gray-400 text-gray-600 px-6 py-2 rounded-full font-bold cursor-not-allowed">
+                                🔒 Locked
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Challenge -->
+            <div id="finalChallenge" class="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-6 text-white text-center mb-8 opacity-60">
+                <div class="text-5xl mb-4">🧭</div>
+                <h3 class="text-2xl font-bold mb-2">Final Challenge: Career Compass</h3>
+                <p class="mb-4">Design your dream career path and earn your certificate!</p>
+                <button id="finalButton" class="bg-gray-400 text-gray-600 px-8 py-3 rounded-full font-bold cursor-not-allowed">
+                    🔒 Complete All Levels First
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="showCertificate()" class="pulse-glow bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition-colors">
+                    🏆 View Certificate
+                </button>
+                <button onclick="showProgress()" class="bg-gray-600 text-white px-8 py-3 rounded-full font-bold hover:bg-gray-700 transition-colors">
+                    📊 View Progress
+                </button>
+                <button onclick="showRules()" class="bg-green-600 text-white px-8 py-3 rounded-full font-bold hover:bg-green-700 transition-colors">
+                    🎮 Game Rules
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Play Screen -->
+        <div id="gamePlayScreen" class="hidden bg-white rounded-3xl shadow-2xl p-8">
+            <div class="text-center mb-8">
+                <button onclick="showGameBoard()" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition-colors mb-4">
+                    ← Back to Game Board
+                </button>
+                <h2 id="levelTitle" class="text-4xl font-bold text-gray-800 mb-2"></h2>
+                <p id="levelDescription" class="text-xl text-gray-600"></p>
+            </div>
+
+            <!-- Reading Section -->
+            <div id="readingSection" class="mb-8 p-6 bg-blue-50 rounded-2xl">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">📖 Reading Comprehension</h3>
+                <div id="readingText" class="text-lg text-gray-700 mb-4 leading-relaxed"></div>
+                <button onclick="completeReading()" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition-colors">
+                    ✓ I've Read This
+                </button>
+            </div>
+
+            <!-- Skills Section -->
+            <div id="skillsSection" class="hidden">
+                <!-- Quiz Questions -->
+                <div id="quizSection" class="mb-8 p-6 bg-green-50 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">🧠 Quiz Challenge</h3>
+                    <div id="questionContainer">
+                        <div id="questionText" class="text-lg font-semibold mb-4"></div>
+                        <div id="difficultyBadge" class="inline-block px-3 py-1 rounded-full text-sm font-bold mb-4"></div>
+                        <div id="answersContainer" class="space-y-3"></div>
+                        <div id="questionFeedback" class="mt-4 p-3 rounded-lg hidden"></div>
+                        <button id="nextQuestionBtn" class="hidden mt-4 bg-green-600 text-white px-6 py-2 rounded-full font-bold hover:bg-green-700 transition-colors">
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shuffled Word Challenge -->
+                <div id="spellingSection" class="mb-8 p-6 bg-yellow-50 rounded-2xl hidden">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-4">🔤 Word Puzzle Challenge</h3>
+                    <div id="spellingChallenge">
+                        <p class="text-lg mb-2">Unscramble this word:</p>
+                        <div id="challengeHint" class="text-sm text-yellow-700 mb-4 italic"></div>
+                        <div class="text-center mb-4">
+                            <div id="spellingWord" class="text-3xl font-bold text-yellow-800 mb-4 font-mono tracking-wider"></div>
+                            <input type="text" id="spellingInput" class="text-2xl text-center border-2 border-yellow-400 rounded-lg px-4 py-2 focus:outline-none focus:border-yellow-600" placeholder="Type the correct word here">
+                        </div>
+                        <div class="text-center">
+                            <button onclick="checkSpelling()" class="bg-yellow-600 text-white px-6 py-2 rounded-full font-bold hover:bg-yellow-700 transition-colors">
+                                Check Answer
+                            </button>
+                        </div>
+                        <div id="spellingFeedback" class="mt-4 p-3 rounded-lg hidden text-center"></div>
+                    </div>
+                </div>
+
+                <!-- Writing Challenge -->
+                <div id="writingSection" class="mb-8 p-6 bg-purple-50 rounded-2xl hidden">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4">📝 Writing Challenge</h3>
+                    <div id="writingPrompt" class="text-lg mb-4"></div>
+                    <textarea id="writingInput" class="w-full h-32 border-2 border-purple-400 rounded-lg px-4 py-2 focus:outline-none focus:border-purple-600" placeholder="Write your response here..."></textarea>
+                    <div class="text-center mt-4">
+                        <button onclick="submitWriting()" class="bg-purple-600 text-white px-6 py-2 rounded-full font-bold hover:bg-purple-700 transition-colors">
+                            Submit Writing
+                        </button>
+                    </div>
+                    <div id="writingFeedback" class="mt-4 p-3 rounded-lg hidden"></div>
+                </div>
+
+                <!-- Grammar Challenge -->
+                <div id="grammarSection" class="mb-8 p-6 bg-red-50 rounded-2xl hidden">
+                    <h3 class="text-2xl font-bold text-red-800 mb-4">📚 Grammar Challenge</h3>
+                    <div id="grammarQuestion" class="text-lg mb-4"></div>
+                    <div id="grammarOptions" class="space-y-3"></div>
+                    <div id="grammarFeedback" class="mt-4 p-3 rounded-lg hidden"></div>
+                </div>
+            </div>
+
+            <!-- Level Complete -->
+            <div id="levelComplete" class="hidden text-center p-8 bg-gradient-to-r from-green-400 to-blue-500 rounded-2xl text-white">
+                <div class="text-6xl mb-4">🎉</div>
+                <h3 class="text-3xl font-bold mb-4">Level Complete!</h3>
+                <p class="text-xl mb-6">Congratulations! You've mastered all the skills for this level.</p>
+                <button onclick="returnToBoard()" class="bg-white text-green-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors">
+                    Continue Adventure
+                </button>
+            </div>
+        </div>
+
+        <!-- Certificate Screen -->
+        <div id="certificateScreen" class="hidden bg-white rounded-3xl shadow-2xl p-8">
+            <div class="text-center mb-8">
+                <button onclick="showGameBoard()" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition-colors mb-4">
+                    ← Back to Game
+                </button>
+            </div>
+
+            <!-- Certificate -->
+            <div class="certificate-bg rounded-3xl p-12 text-center max-w-4xl mx-auto">
+                <div class="mb-6">
+                    <div class="text-6xl mb-4">🏆</div>
+                    <h1 class="text-4xl font-bold text-brown-800 mb-2">Certificate of Achievement</h1>
+                    <div class="w-32 h-1 bg-brown-600 mx-auto mb-6"></div>
+                </div>
+
+                <div class="mb-8">
+                    <p class="text-xl text-brown-700 mb-4">This certifies that</p>
+                    <div class="mb-6">
+                        <input 
+                            type="text" 
+                            id="studentName" 
+                            placeholder="Enter student name here"
+                            class="text-3xl font-bold text-center border-b-4 border-brown-600 bg-transparent text-brown-800 placeholder-brown-400 px-4 py-2 focus:outline-none focus:border-brown-800 min-w-80"
+                        >
+                    </div>
+                    <p class="text-xl text-brown-700 mb-6">has successfully completed</p>
+                    <h2 class="text-3xl font-bold text-brown-800 mb-4">Career Quest: Survive the Changing World of Work!</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white bg-opacity-50 rounded-lg p-4">
+                        <div class="text-3xl mb-2">🐒</div>
+                        <p class="font-semibold text-brown-800">Job Hopping Jungle</p>
+                        <p class="text-sm text-brown-600">Mastered</p>
+                    </div>
+                    <div class="bg-white bg-opacity-50 rounded-lg p-4">
+                        <div class="text-3xl mb-2">🏠</div>
+                        <p class="font-semibold text-brown-800">Telecommuting Town</p>
+                        <p class="text-sm text-brown-600">Completed</p>
+                    </div>
+                    <div class="bg-white bg-opacity-50 rounded-lg p-4">
+                        <div class="text-3xl mb-2">🏢</div>
+                        <p class="font-semibtml text-brown-800">Work Work Work City</p>
+                        <p class="text-sm text-brown-600">Achieved</p>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <p class="text-lg text-brown-700 mb-2">Skills Demonstrated:</p>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="bg-white bg-opacity-70 px-4 py-2 rounded-full text-brown-800 font-semibold">📖 Reading Comprehension</span>
+                        <span class="bg-white bg-opacity-70 px-4 py-2 rounded-full text-brown-800 font-semibold">🧠 Critical Thinking</span>
+                        <span class="bg-white bg-opacity-70 px-4 py-2 rounded-full text-brown-800 font-semibold">✍️ Writing Skills</span>
+                        <span class="bg-white bg-opacity-70 px-4 py-2 rounded-full text-brown-800 font-semibold">📚 Grammar Mastery</span>
+                        <span class="bg-white bg-opacity-70 px-4 py-2 rounded-full text-brown-800 font-semibold">🔤 Spelling Excellence</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-end">
+                    <div class="text-left">
+                        <div class="w-48 h-0.5 bg-brown-600 mb-2"></div>
+                        <p class="text-brown-700 font-semibold">Career Quest Academy</p>
+                        <p class="text-sm text-brown-600" id="certificateDate"></p>
+                    </div>
+                    <div class="text-6xl">🎓</div>
+                    <div class="text-right">
+                        <div class="w-48 h-0.5 bg-brown-600 mb-2"></div>
+                        <p class="text-brown-700 font-semibold">Game Master</p>
+                        <p class="text-sm text-brown-600">Educational Director</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Actions -->
+            <div class="text-center mt-8">
+                <button onclick="printCertificate()" class="bg-green-600 text-white px-8 py-3 rounded-full font-bold hover:bg-green-700 transition-colors mr-4">
+                    🖨️ Print Certificate
+                </button>
+                <button onclick="generateNewCertificate()" class="bg-purple-600 text-white px-8 py-3 rounded-full font-bold hover:bg-purple-700 transition-colors">
+                    ✨ Generate New Certificate
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            currentLevel: 0,
+            completedLevels: [],
+            currentSkill: 'reading',
+            currentQuestionIndex: 0,
+            skillsCompleted: []
+        };
+
+        // Game Data
+        const gameData = {
+            1: {
+                title: "Job Hopping Jungle",
+                description: "Navigate through career changes and opportunities!",
+                emoji: "🐒",
+                idiom: "💡 Idiom of the Day: 'Don't put all your eggs in one basket' - Don't risk everything on a single opportunity!",
+                readingText: "Job hopping: jumping from job to job (or 'job hopping') has always been more common in some professions, such as building construction, and not very common in other professions like medicine and teaching. Today, job hopping is increasingly common in many fields because of globalization, technology, and a movement from manufacturing to services in developed countries. For example, people with factory jobs in industrial nations lose their jobs when factories move to countries where the pay is lower. The workers then need to upgrade their skills to find a new job. This is stressful, but the new job is usually better than the old one. Because technology changes fast, workers need continuing education if they want to keep up with the field. Clearly, technology provides both challenges and opportunities.",
+                questions: [
+                    {
+                        difficulty: "Easy",
+                        question: "According to the text, job hopping has always been more common in which profession?",
+                        options: ["Medicine", "Building construction", "Teaching", "Banking"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Medium", 
+                        question: "Why is job hopping increasingly common today?",
+                        options: ["People are lazy", "Globalization, technology, and economic changes", "Jobs pay less", "There are fewer jobs"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Hard",
+                        question: "What happens when factories move to countries with lower pay?",
+                        options: ["Workers get promoted", "Workers need to upgrade their skills", "Workers get raises", "Nothing changes"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Challenge",
+                        question: "According to the text, what does technology provide?",
+                        options: ["Only problems", "Only benefits", "Both challenges and opportunities", "Nothing important"],
+                        correct: 2
+                    }
+                ],
+                shuffledChallenge: {
+                    type: "word",
+                    original: "opportunities",
+                    shuffled: "pporutnioites",
+                    hint: "Chances for success or advancement"
+                },
+                writingPrompt: "Write a short paragraph (3-4 sentences) explaining whether you think job hopping is good or bad for someone's career. Give at least one reason for your opinion based on what you read.",
+                grammarQuestion: "Choose the correct sentence:",
+                grammarOptions: [
+                    "Technology change fast in many fields.",
+                    "Technology changes fast in many fields.",
+                    "Technology changing fast in many fields.",
+                    "Technology changed fast in many fields."
+                ],
+                grammarCorrect: 1
+            },
+            2: {
+                title: "Telecommuting Town",
+                description: "Master the art of working from home!",
+                emoji: "🏠",
+                idiom: "💡 Idiom of the Day: 'Home is where the heart is' - You can be most comfortable and productive at home!",
+                readingText: "Telecommuting: In many ways, technology and in particular the internet has changed the way people work. There are advantages and disadvantages to this. In some professions, for instance, telecommuting is now possible. People can work at home for some - or all - of the week and communicate by email, cell phone, and video chat. An advantage of this is that it saves them from the stress of commuting to the workplace. It allows them to plan their own time. On the other hand, it is difficult for some people to focus on work when they are at home as there are lots of things that can distract them. Telecommuters must have enormous discipline and organizational skills. Technology is changing the way people work in another way - in the use of cell phones. There is an advantage: customers and clients have access to business people at anytime, anywhere. However, there is also a drawback: many businesspeople don't WANT to be available day and night. They prefer to have a break from their work life.",
+                questions: [
+                    {
+                        difficulty: "Easy",
+                        question: "What has changed the way people work according to the text?",
+                        options: ["Cars", "Technology and the internet", "Books", "Music"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Medium",
+                        question: "What is one advantage of telecommuting mentioned?",
+                        options: ["Higher salary", "Saves stress from commuting", "Free food", "More vacation"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Hard",
+                        question: "What skills must telecommuters have?",
+                        options: ["Cooking skills", "Enormous discipline and organizational skills", "Driving skills", "Sports skills"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Challenge",
+                        question: "What is the drawback of cell phones for businesspeople?",
+                        options: ["They're too expensive", "They don't want to be available day and night", "They break easily", "They're too heavy"],
+                        correct: 1
+                    }
+                ],
+                shuffledChallenge: {
+                    type: "sentence",
+                    original: "Technology provides both challenges and opportunities",
+                    shuffled: "challenges Technology both and provides opportunities",
+                    hint: "Put the words in the correct order to make a sentence"
+                },
+                writingPrompt: "Write a short email to your boss (3-4 sentences) explaining why telecommuting would help you work better. Be professional and give specific reasons based on the text.",
+                grammarQuestion: "Choose the correct sentence:",
+                grammarOptions: [
+                    "There is advantages and disadvantages to this.",
+                    "There are advantages and disadvantages to this.",
+                    "There was advantages and disadvantages to this.",
+                    "There were advantages and disadvantages to this."
+                ],
+                grammarCorrect: 1
+            },
+            3: {
+                title: "Work Work Work City",
+                description: "Balance work and life in the big city!",
+                emoji: "🏢",
+                idiom: "💡 Idiom of the Day: 'All work and no play makes Jack a dull boy' - You need balance between work and fun!",
+                readingText: "Work, Work, Work: In the 21st century, workaholism continues to be a fact of life for many workers. Workaholics are addicted to their work and although this may sound like a problem, it isn't always. Some people overwork but don't enjoy their work. They don't have time for their family, friends, or leisure activities such as hobbies, sports, and movies. These people become tired, angry, and depressed. The tension and stress often cause physical symptoms such as headaches. However, other people love their work and receive great pleasure from it. These people appear to be overworking but are actually very happy. Psychologists tell us that the most successful people in the changing world of work are flexible, creative, disciplined, and passionate about their work. But they are also people who make time for relaxing activities and for other people. They enjoy their work and enjoy time away from it, too.",
+                questions: [
+                    {
+                        difficulty: "Easy",
+                        question: "What are workaholics addicted to?",
+                        options: ["Food", "Their work", "Sports", "Movies"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Medium",
+                        question: "What happens to people who overwork but don't enjoy their work?",
+                        options: ["They get promoted", "They become tired, angry, and depressed", "They get rich", "They make more friends"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Hard",
+                        question: "What physical symptoms can stress cause according to the text?",
+                        options: ["Broken bones", "Headaches", "Blindness", "Hair loss"],
+                        correct: 1
+                    },
+                    {
+                        difficulty: "Challenge",
+                        question: "According to psychologists, what do the most successful people do?",
+                        options: ["Work 24/7", "Make time for relaxing activities and other people", "Never take breaks", "Avoid all social contact"],
+                        correct: 1
+                    }
+                ],
+                shuffledChallenge: {
+                    type: "word",
+                    original: "disciplined",
+                    shuffled: "dicsiplined",
+                    hint: "Having self-control and good work habits"
+                },
+                writingPrompt: "Write a short journal entry (4-5 sentences) about your ideal work-life balance. What would make you happy and productive at work while staying healthy? Use ideas from the text.",
+                grammarQuestion: "Choose the correct sentence:",
+                grammarOptions: [
+                    "Psychologists tells us that successful people are flexible.",
+                    "Psychologists tell us that successful people are flexible.",
+                    "Psychologists telling us that successful people are flexible.",
+                    "Psychologists told us that successful people are flexible."
+                ],
+                grammarCorrect: 1
+            }
+        };
+
+        // Set current date on certificate
+        document.getElementById('certificateDate').textContent = new Date().toLocaleDateString();
+
+        function startLevel(levelNumber) {
+            gameState.currentLevel = levelNumber;
+            gameState.currentSkill = 'reading';
+            gameState.currentQuestionIndex = 0;
+            gameState.skillsCompleted = [];
+            
+            showGamePlayScreen();
+            loadLevel(levelNumber);
+        }
+
+        function showGamePlayScreen() {
+            document.getElementById('gameBoard').classList.add('hidden');
+            document.getElementById('gamePlayScreen').classList.remove('hidden');
+            document.getElementById('certificateScreen').classList.add('hidden');
+        }
+
+        function showGameBoard() {
+            document.getElementById('gamePlayScreen').classList.add('hidden');
+            document.getElementById('certificateScreen').classList.add('hidden');
+            document.getElementById('gameBoard').classList.remove('hidden');
+        }
+
+        function showCertificate() {
+            document.getElementById('gameBoard').classList.add('hidden');
+            document.getElementById('gamePlayScreen').classList.add('hidden');
+            document.getElementById('certificateScreen').classList.remove('hidden');
+        }
+
+        function loadLevel(levelNumber) {
+            const level = gameData[levelNumber];
+            document.getElementById('levelTitle').textContent = `${level.emoji} ${level.title}`;
+            document.getElementById('levelDescription').textContent = level.description;
+            document.getElementById('readingText').textContent = level.readingText;
+            
+            // Show idiom before reading
+            showIdiom(level.idiom);
+        }
+
+        function showIdiom(idiomText) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-8 max-w-md mx-4 text-center">
+                    <div class="text-6xl mb-4">📚</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Before We Start...</h3>
+                    <div class="bg-white bg-opacity-90 rounded-lg p-4 mb-6">
+                        <p class="text-lg font-semibold text-gray-800">${idiomText}</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove(); startReading()" class="bg-white text-orange-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors">
+                        Let's Start Reading! 📖
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function startReading() {
+            // Show reading section, hide others
+            document.getElementById('readingSection').classList.remove('hidden');
+            document.getElementById('skillsSection').classList.add('hidden');
+            document.getElementById('levelComplete').classList.add('hidden');
+        }
+
+        function completeReading() {
+            gameState.skillsCompleted.push('reading');
+            document.getElementById('readingSection').classList.add('hidden');
+            document.getElementById('skillsSection').classList.remove('hidden');
+            startQuiz();
+        }
+
+        function startQuiz() {
+            gameState.currentQuestionIndex = 0;
+            showNextQuestion();
+        }
+
+        function showNextQuestion() {
+            const level = gameData[gameState.currentLevel];
+            const question = level.questions[gameState.currentQuestionIndex];
+            
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Set difficulty badge
+            const badge = document.getElementById('difficultyBadge');
+            badge.textContent = question.difficulty;
+            badge.className = `inline-block px-3 py-1 rounded-full text-sm font-bold mb-4 ${getDifficultyColor(question.difficulty)}`;
+            
+            // Create answer options
+            const container = document.getElementById('answersContainer');
+            container.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = 'w-full text-left p-3 border-2 border-gray-300 rounded-lg hover:border-green-500 transition-colors';
+                button.onclick = () => selectAnswer(index, question.correct);
+                container.appendChild(button);
+            });
+            
+            document.getElementById('questionFeedback').classList.add('hidden');
+            document.getElementById('nextQuestionBtn').classList.add('hidden');
+        }
+
+        function getDifficultyColor(difficulty) {
+            switch(difficulty) {
+                case 'Easy': return 'bg-green-200 text-green-800';
+                case 'Medium': return 'bg-yellow-200 text-yellow-800';
+                case 'Hard': return 'bg-orange-200 text-orange-800';
+                case 'Challenge': return 'bg-red-200 text-red-800';
+                default: return 'bg-gray-200 text-gray-800';
+            }
+        }
+
+        function selectAnswer(selectedIndex, correctIndex) {
+            const buttons = document.getElementById('answersContainer').children;
+            
+            // Disable all buttons and show results
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                if (i === correctIndex) {
+                    buttons[i].classList.add('correct-answer');
+                } else if (i === selectedIndex && i !== correctIndex) {
+                    buttons[i].classList.add('wrong-answer');
+                }
+            }
+            
+            // Show feedback
+            const feedback = document.getElementById('questionFeedback');
+            feedback.classList.remove('hidden');
+            
+            if (selectedIndex === correctIndex) {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-green-100 text-green-800';
+                feedback.textContent = '🎉 Correct! Well done!';
+            } else {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-red-100 text-red-800';
+                feedback.textContent = `❌ Not quite right. The correct answer was: ${gameData[gameState.currentLevel].questions[gameState.currentQuestionIndex].options[correctIndex]}`;
+            }
+            
+            // Show next button
+            document.getElementById('nextQuestionBtn').classList.remove('hidden');
+            document.getElementById('nextQuestionBtn').onclick = () => {
+                gameState.currentQuestionIndex++;
+                if (gameState.currentQuestionIndex < gameData[gameState.currentLevel].questions.length) {
+                    showNextQuestion();
+                } else {
+                    completeQuiz();
+                }
+            };
+        }
+
+        function completeQuiz() {
+            gameState.skillsCompleted.push('quiz');
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('spellingSection').classList.remove('hidden');
+            startSpelling();
+        }
+
+        function startSpelling() {
+            const level = gameData[gameState.currentLevel];
+            const challenge = level.shuffledChallenge;
+            
+            if (challenge.type === "word") {
+                document.getElementById('spellingWord').textContent = challenge.shuffled;
+                document.getElementById('challengeHint').textContent = `Hint: ${challenge.hint}`;
+            } else if (challenge.type === "sentence") {
+                document.getElementById('spellingWord').textContent = challenge.shuffled;
+                document.getElementById('challengeHint').textContent = challenge.hint;
+            }
+            
+            document.getElementById('spellingInput').value = '';
+            document.getElementById('spellingFeedback').classList.add('hidden');
+        }
+
+        function checkSpelling() {
+            const level = gameData[gameState.currentLevel];
+            const challenge = level.shuffledChallenge;
+            const userInput = document.getElementById('spellingInput').value.toLowerCase().trim();
+            const correctAnswer = challenge.original.toLowerCase();
+            
+            const feedback = document.getElementById('spellingFeedback');
+            feedback.classList.remove('hidden');
+            
+            if (userInput === correctAnswer) {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-green-100 text-green-800 text-center';
+                feedback.innerHTML = '🎉 Perfect! You unscrambled it correctly! <button onclick="completeSpelling()" class="ml-4 bg-green-600 text-white px-4 py-1 rounded-full text-sm hover:bg-green-700">Continue</button>';
+            } else {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-red-100 text-red-800 text-center';
+                feedback.innerHTML = `❌ Try again! The correct answer is: <strong>${challenge.original}</strong> <button onclick="completeSpelling()" class="ml-4 bg-red-600 text-white px-4 py-1 rounded-full text-sm hover:bg-red-700">Continue</button>`;
+            }
+        }
+
+        function completeSpelling() {
+            gameState.skillsCompleted.push('spelling');
+            document.getElementById('spellingSection').classList.add('hidden');
+            document.getElementById('writingSection').classList.remove('hidden');
+            startWriting();
+        }
+
+        function startWriting() {
+            const level = gameData[gameState.currentLevel];
+            document.getElementById('writingPrompt').textContent = level.writingPrompt;
+            document.getElementById('writingInput').value = '';
+            document.getElementById('writingFeedback').classList.add('hidden');
+        }
+
+        function submitWriting() {
+            const userText = document.getElementById('writingInput').value.trim();
+            const feedback = document.getElementById('writingFeedback');
+            
+            if (userText.length < 20) {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-yellow-100 text-yellow-800';
+                feedback.innerHTML = '📝 Please write a bit more to complete this challenge. Try to write at least 2-3 sentences.';
+            } else {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-green-100 text-green-800';
+                feedback.innerHTML = '🎉 Excellent writing! Your response shows good thinking and communication skills. <button onclick="completeWriting()" class="ml-4 bg-green-600 text-white px-4 py-1 rounded-full text-sm hover:bg-green-700">Continue</button>';
+            }
+            
+            feedback.classList.remove('hidden');
+        }
+
+        function completeWriting() {
+            gameState.skillsCompleted.push('writing');
+            document.getElementById('writingSection').classList.add('hidden');
+            document.getElementById('grammarSection').classList.remove('hidden');
+            startGrammar();
+        }
+
+        function startGrammar() {
+            const level = gameData[gameState.currentLevel];
+            document.getElementById('grammarQuestion').textContent = level.grammarQuestion;
+            
+            const container = document.getElementById('grammarOptions');
+            container.innerHTML = '';
+            
+            level.grammarOptions.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.className = 'w-full text-left p-3 border-2 border-gray-300 rounded-lg hover:border-red-500 transition-colors';
+                button.onclick = () => selectGrammarAnswer(index, level.grammarCorrect);
+                container.appendChild(button);
+            });
+            
+            document.getElementById('grammarFeedback').classList.add('hidden');
+        }
+
+        function selectGrammarAnswer(selectedIndex, correctIndex) {
+            const buttons = document.getElementById('grammarOptions').children;
+            
+            // Disable all buttons and show results
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                if (i === correctIndex) {
+                    buttons[i].classList.add('correct-answer');
+                } else if (i === selectedIndex && i !== correctIndex) {
+                    buttons[i].classList.add('wrong-answer');
+                }
+            }
+            
+            // Show feedback
+            const feedback = document.getElementById('grammarFeedback');
+            feedback.classList.remove('hidden');
+            
+            if (selectedIndex === correctIndex) {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-green-100 text-green-800';
+                feedback.innerHTML = '🎉 Correct grammar! <button onclick="completeGrammar()" class="ml-4 bg-green-600 text-white px-4 py-1 rounded-full text-sm hover:bg-green-700">Finish Level</button>';
+            } else {
+                feedback.className = 'mt-4 p-3 rounded-lg bg-red-100 text-red-800';
+                feedback.innerHTML = `❌ The correct answer was: "${gameData[gameState.currentLevel].grammarOptions[correctIndex]}" <button onclick="completeGrammar()" class="ml-4 bg-red-600 text-white px-4 py-1 rounded-full text-sm hover:bg-red-700">Finish Level</button>`;
+            }
+        }
+
+        function completeGrammar() {
+            gameState.skillsCompleted.push('grammar');
+            completeLevel();
+        }
+
+        function completeLevel() {
+            gameState.completedLevels.push(gameState.currentLevel);
+            
+            // Hide all sections and show completion
+            document.getElementById('grammarSection').classList.add('hidden');
+            document.getElementById('levelComplete').classList.remove('hidden');
+            
+            // Update progress
+            updateGameProgress();
+        }
+
+        function returnToBoard() {
+            showGameBoard();
+        }
+
+        function updateGameProgress() {
+            // Update progress text
+            document.getElementById('progressText').textContent = `🏆 Progress: ${gameState.completedLevels.length}/3 Levels Complete`;
+            
+            // Unlock next level
+            if (gameState.completedLevels.includes(1) && !gameState.completedLevels.includes(2)) {
+                unlockLevel(2);
+            }
+            if (gameState.completedLevels.includes(2) && !gameState.completedLevels.includes(3)) {
+                unlockLevel(3);
+            }
+            if (gameState.completedLevels.length === 3) {
+                unlockFinalChallenge();
+            }
+        }
+
+        function unlockLevel(levelNumber) {
+            const card = document.getElementById(`level${levelNumber}Card`);
+            const button = document.getElementById(`level${levelNumber}Button`);
+            
+            card.classList.remove('opacity-60');
+            button.className = 'bg-white text-blue-600 px-6 py-2 rounded-full font-bold hover:bg-gray-100 transition-colors';
+            button.textContent = 'Start Adventure!';
+            button.onclick = () => startLevel(levelNumber);
+        }
+
+        function unlockFinalChallenge() {
+            const challenge = document.getElementById('finalChallenge');
+            const button = document.getElementById('finalButton');
+            
+            challenge.classList.remove('opacity-60');
+            button.className = 'bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors';
+            button.textContent = '🧭 Start Final Challenge';
+            button.onclick = () => showCertificate();
+        }
+
+        function showProgress() {
+            let message = `Progress Report:\n\n`;
+            message += `Levels Completed: ${gameState.completedLevels.length}/3\n`;
+            message += `Completed Levels: ${gameState.completedLevels.join(', ') || 'None yet'}\n\n`;
+            message += `Skills Mastered:\n`;
+            message += `📖 Reading Comprehension\n`;
+            message += `🧠 Quiz Challenges\n`;
+            message += `🔤 Spelling\n`;
+            message += `📝 Writing\n`;
+            message += `📚 Grammar\n\n`;
+            message += `Keep going! Complete all levels to earn your certificate! 🏆`;
+            
+            // Create custom modal instead of alert
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md mx-4">
+                    <h3 class="text-2xl font-bold mb-4">📊 Your Progress</h3>
+                    <div class="text-left space-y-2">
+                        <p><strong>Levels Completed:</strong> ${gameState.completedLevels.length}/3</p>
+                        <p><strong>Completed Levels:</strong> ${gameState.completedLevels.join(', ') || 'None yet'}</p>
+                        <div class="mt-4">
+                            <p><strong>Skills Mastered:</strong></p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>📖 Reading Comprehension</li>
+                                <li>🧠 Quiz Challenges</li>
+                                <li>🔤 Spelling</li>
+                                <li>📝 Writing</li>
+                                <li>📚 Grammar</li>
+                            </ul>
+                        </div>
+                        <p class="mt-4 text-center font-semibold text-blue-600">Keep going! Complete all levels to earn your certificate! 🏆</p>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="mt-6 bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition-colors w-full">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function showRules() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-2xl mx-4 max-h-96 overflow-y-auto">
+                    <h3 class="text-2xl font-bold mb-4">🎮 Game Rules</h3>
+                    <div class="text-left space-y-3">
+                        <p><strong>How to Play:</strong></p>
+                        <ol class="list-decimal list-inside space-y-2">
+                            <li>Complete levels in order: Jungle → Town → City</li>
+                            <li>Each level has 5 skills to master:
+                                <ul class="list-disc list-inside ml-4 mt-1">
+                                    <li>📖 Reading Comprehension</li>
+                                    <li>🧠 Quiz (Easy → Medium → Hard → Challenge)</li>
+                                    <li>🔤 Spelling Challenge</li>
+                                    <li>📝 Writing Task</li>
+                                    <li>📚 Grammar Exercise</li>
+                                </ul>
+                            </li>
+                            <li>Complete all skills in a level to unlock the next one</li>
+                            <li>Finish all 3 levels to unlock the Final Challenge</li>
+                            <li>Earn your certificate by completing everything!</li>
+                        </ol>
+                        <p class="mt-4"><strong>Tips:</strong></p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Read carefully - comprehension is key!</li>
+                            <li>Take your time with writing tasks</li>
+                            <li>Don't worry about mistakes - learning is the goal!</li>
+                        </ul>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="mt-6 bg-green-600 text-white px-6 py-2 rounded-full font-bold hover:bg-green-700 transition-colors w-full">
+                        Start Playing!
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function printCertificate() {
+            const studentName = document.getElementById('studentName').value;
+            if (!studentName.trim()) {
+                const modal = document.createElement('div');
+                modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                modal.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 max-w-md mx-4">
+                        <h3 class="text-2xl font-bold mb-4">⚠️ Name Required</h3>
+                        <p class="mb-4">Please enter a student name first!</p>
+                        <button onclick="this.parentElement.parentElement.remove()" class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-700 transition-colors w-full">
+                            OK
+                        </button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                return;
+            }
+            window.print();
+        }
+
+        function generateNewCertificate() {
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentName').focus();
+        }
+
+        // Auto-focus on student name input when certificate screen loads
+        document.getElementById('studentName').addEventListener('focus', function() {
+            this.select();
+        });
+
+        // Allow Enter key to submit spelling
+        document.getElementById('spellingInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkSpelling();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9933a5e2b7ae4347',t:'MTc2MTI0NzgxNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
